@@ -23,7 +23,8 @@ public class VolumeListenerService extends Service {
 
         AudioManager audioManager = getSystemService(AudioManager.class);
         int current = audioManager.getStreamVolume(AudioManager.STREAM_MUSIC);
-        audioManager.setParameters("volume_change=" + current + ";flags=8");
+        int scaled = VolumeListenerReceiver.scaleVolume(audioManager, current);
+        audioManager.setParameters("volume_change=" + scaled + ";flags=8");
 
         return super.onStartCommand(intent, flags, startId);
     }
