@@ -4,6 +4,9 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
+#include <chrono>
+#include <format>
+#include <functional>
 #include <thread>
 
 #include "Legacy2Aidl.h"
